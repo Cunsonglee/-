@@ -1,5 +1,40 @@
 [
     {
+        "title": "Financial advisory firm ranks Malaysian, Singaporean passports 2nd strongest in the world",
+        "link": "https://e.vnexpress.net/news/travel/visa/financial-advisory-firm-ranks-malaysian-singaporean-passports-2nd-strongest-in-the-world-5154622.html",
+        "date": "2026-12-12T00:00:00",
+        "date_text": "December 12, 2026",
+        "source": "vnexpress"
+    },
+    {
+        "title": "United States | DOL publishes final H-1B and PERM wage rule, effective Feb. 9",
+        "link": "https://www.bal.com/immigration-news/united-states-dol-publishes-final-h-1b-and-perm-wage-rule-effective-feb-9/",
+        "date": "2026-12-11T22:14:18",
+        "date_text": "December 11, 2026",
+        "source": "bal"
+    },
+    {
+        "title": "United States | H-2B visa increase: DHS authorizes up to 64,716 supplemental visas for FY 2027",
+        "link": "https://www.bal.com/immigration-news/united-states-h-2b-visa-increase-dhs-authorizes-up-to-64716-supplemental-visas-for-fy-2027/",
+        "date": "2026-12-11T21:45:17",
+        "date_text": "December 11, 2026",
+        "source": "bal"
+    },
+    {
+        "title": "United States | Latest CDC public health entry ban updates",
+        "link": "https://www.bal.com/immigration-news/united-states-latest-cdc-public-health-entry-ban-updates/",
+        "date": "2026-12-11T21:33:53",
+        "date_text": "December 11, 2026",
+        "source": "bal"
+    },
+    {
+        "title": "United Kingdom | New immigration rules revise settlement requirements and shortage occupation lists",
+        "link": "https://www.bal.com/immigration-news/united-kingdom-new-immigration-rules-revise-settlement-requirements-and-shortage-occupation-lists/",
+        "date": "2026-12-11T21:31:35",
+        "date_text": "December 11, 2026",
+        "source": "bal"
+    },
+    {
         "title": "Africa: Visa-free travel reaches record levels in 2026",
         "link": "https://visasnews.com/en/africa-visa-free-travel-reaches-record-levels-in-2026/",
         "date": "2026-12-11T12:39:16",
@@ -31,21 +66,21 @@
         "title": "Visa-Free Travel in Africa to Reach Record Levels in 2026",
         "link": "https://www.buch-dein-visum.de/en/news/allgemein/visumfreies-reisen-in-afrika-erreicht-2026-rekordniveau-a8d5fb",
         "date": "2026-12-11T00:00:00",
-        "date_text": "Today",
+        "date_text": "Yesterday",
         "source": "buch-dein-visum"
     },
     {
         "title": "Security Vulnerabilities Discovered in Visa and Passport Systems in Six Countries",
         "link": "https://www.buch-dein-visum.de/en/news/allgemein/sicherheitsluecken-in-visa-und-passsystemen-von-sechs-laendern-entdeckt-cc6bb3",
         "date": "2026-12-11T00:00:00",
-        "date_text": "Today",
+        "date_text": "Yesterday",
         "source": "buch-dein-visum"
     },
     {
         "title": "U.S. Tightens Screening Criteria for Visa Applications from Foreign Applicants",
         "link": "https://www.buch-dein-visum.de/en/news/usa/usa-verschaerfen-pruefkriterien-bei-visumantraegen-fuer-auslaendische-antragsteller-a40041",
         "date": "2026-12-11T00:00:00",
-        "date_text": "Today",
+        "date_text": "Yesterday",
         "source": "buch-dein-visum"
     },
     {
@@ -65,6 +100,13 @@
     {
         "title": "United States: DOL Prevailing Wage Increase to Take Effect on February 9, 2027",
         "link": "https://www.fragomen.com/insights/united-states-dol-prevailing-wage-increase-to-take-effect-on-february-9-2027.html",
+        "date": "2026-12-11T00:00:00",
+        "date_text": "December 11, 2026",
+        "source": "fragomen"
+    },
+    {
+        "title": "United States: Presidential Proclamation Orders Expanded Vetting of Visa Applicants",
+        "link": "https://www.fragomen.com/insights/united-states-presidential-proclamation-orders-expanded-vetting-of-visa-applicants.html",
         "date": "2026-12-11T00:00:00",
         "date_text": "December 11, 2026",
         "source": "fragomen"
@@ -94,14 +136,14 @@
         "title": "Mozambique: Partial Travel Advisory for Several Provinces—What Travelers Need to Know Now",
         "link": "https://www.buch-dein-visum.de/en/news/mosambik/mosambik-teilreisewarnung-fuer-mehrere-provinzen-was-reisende-jetzt-wissen-muessen-52339e",
         "date": "2026-12-10T00:00:00",
-        "date_text": "Yesterday",
+        "date_text": "10 Dec",
         "source": "buch-dein-visum"
     },
     {
         "title": "U.S.: Starting in January 2027, ESTA travelers must report address changes",
         "link": "https://www.buch-dein-visum.de/en/news/usa/usa-ab-januar-2027-muessen-esta-reisende-adressaenderungen-melden-1ee73f",
         "date": "2026-12-10T00:00:00",
-        "date_text": "Yesterday",
+        "date_text": "10 Dec",
         "source": "buch-dein-visum"
     },
     {
@@ -588,13 +630,6 @@
         "source": "buch-dein-visum"
     },
     {
-        "title": "South Korea, Japan among 49 countries granted China's visa-free access until 2028",
-        "link": "https://e.vnexpress.net/news/travel/visa/south-korea-japan-among-49-countries-granted-china-s-visa-free-access-until-2028-5151332.html",
-        "date": "2026-12-02T00:00:00",
-        "date_text": "December 02, 2026",
-        "source": "vnexpress"
-    },
-    {
         "title": "United States: CDC Extends Interim Final Rule Temporarily Subjecting Green Card Holders to Public Health Entry Bans",
         "link": "https://www.fragomen.com/insights/united-states-cdc-extends-interim-final-rule-temporarily-subjecting-green-card-holders-to-public-health-entry-bans.html",
         "date": "2026-12-02T00:00:00",
@@ -635,6 +670,13 @@
         "date": "2026-12-01T08:58:32",
         "date_text": "December 1, 2026",
         "source": "visasnews"
+    },
+    {
+        "title": "South Korea, Japan among 49 countries granted China's visa-free access until 2028",
+        "link": "https://e.vnexpress.net/news/travel/visa/south-korea-japan-among-49-countries-granted-china-s-visa-free-access-until-2028-5151332.html",
+        "date": "2026-12-01T00:00:00",
+        "date_text": "December 1, 2026",
+        "source": "vnexpress"
     },
     {
         "title": "Worldwide: Temporary Ebola-Related Entry Restrictions Introduced",
@@ -28387,6 +28429,48 @@
     {
         "title": "Sachin Tendulkar becomes the face of Sambhv Steel as the company targets over 2 million tonnes of capacity by 2030",
         "link": "https://www.business-standard.com/content/specials/sachin-tendulkar-becomes-the-face-of-sambhv-steel-as-the-company-targets-over-2-million-tonnes-of-capacity-by-2030-126121100729_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "OpenAI to finalise investment roadmap for AI, data centres in Telangana",
+        "link": "https://www.business-standard.com/technology/artificial-intelligence/openai-to-finalise-investment-roadmap-for-ai-data-centres-in-telangana-126121200676_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "Amit Shah unveils ₹20,417 crore projects in Bihar, revives two sugar mills",
+        "link": "https://www.business-standard.com/india-news/amit-shah-unveils-20-417-crore-projects-in-bihar-revives-two-sugar-mills-126121200485_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "Reasonable to hold heavy vehicle entirely negligent in road accidents: SC",
+        "link": "https://www.business-standard.com/india-news/reasonable-to-hold-heavy-vehicle-entirely-negligent-in-road-accidents-sc-126121200460_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "Marriott bids for ₹50 cr worth of shares in Oyo parent PRISM's IPO: Report",
+        "link": "https://www.business-standard.com/companies/news/marriott-bids-for-50-cr-worth-of-shares-in-oyo-parent-prism-s-ipo-report-126121200568_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "India records 185,000 road accident deaths in 2025, highest toll on record",
+        "link": "https://www.business-standard.com/india-news/india-records-185-000-road-accident-deaths-in-2025-highest-toll-on-record-126121200617_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "Delhi Metro Pink Line ridership up 18.5% as circular route saves time",
+        "link": "https://www.business-standard.com/india-news/delhi-metro-pink-line-ridership-up-18-5-as-circular-route-saves-time-126121200606_1.html",
         "date": null,
         "date_text": "—",
         "source": "business-standard"
