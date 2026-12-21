@@ -1,5 +1,47 @@
 [
     {
+        "title": "Mexico to raise visa fees and tourist entry tax on January 1, 2027",
+        "link": "https://visasnews.com/en/mexico-to-raise-visa-fees-and-tourist-entry-tax-on-january-1-2027/",
+        "date": "2026-12-21T10:38:01",
+        "date_text": "December 21, 2026",
+        "source": "visasnews"
+    },
+    {
+        "title": "European Commission now plans to launch ETIAS between April and June 2027",
+        "link": "https://visasnews.com/en/european-commission-now-plans-to-launch-etias-between-april-and-june-2027/",
+        "date": "2026-12-21T09:50:54",
+        "date_text": "December 21, 2026",
+        "source": "visasnews"
+    },
+    {
+        "title": "EU signs deal with US to preserve visa-free travel for Europeans",
+        "link": "https://visasnews.com/en/eu-signs-deal-with-us-to-preserve-visa-free-travel-for-europeans/",
+        "date": "2026-12-21T09:14:19",
+        "date_text": "December 21, 2026",
+        "source": "visasnews"
+    },
+    {
+        "title": "Mexico Will Increase Visa Fees and the Tourist Entry Tax Effective January 1, 2027",
+        "link": "https://www.buch-dein-visum.de/en/news/mexiko/mexiko-erhoeht-visagebuehren-und-touristische-einreisesteuer-ab-1-januar-2027-f45253",
+        "date": "2026-12-21T00:00:00",
+        "date_text": "Today",
+        "source": "buch-dein-visum"
+    },
+    {
+        "title": "The EU and the U.S. Sign an Agreement to Ensure Visa-Free Travel Under ESTA",
+        "link": "https://www.buch-dein-visum.de/en/news/usa/eu-und-usa-unterzeichnen-abkommen-zur-sicherung-des-visumfreien-reisens-unter-esta-6e2abe",
+        "date": "2026-12-21T00:00:00",
+        "date_text": "Today",
+        "source": "buch-dein-visum"
+    },
+    {
+        "title": "According to the European Commission, the ETIAS is now scheduled to launch between April and June 2027",
+        "link": "https://www.buch-dein-visum.de/en/news/europeische-union/etias-start-laut-eu-kommission-nun-zwischen-april-und-juni-2027-geplant-b4df2e",
+        "date": "2026-12-21T00:00:00",
+        "date_text": "Today",
+        "source": "buch-dein-visum"
+    },
+    {
         "title": "Hainan expands visa-free access to 81 countries, introduces six travel facilitation measures",
         "link": "https://travel.economictimes.indiatimes.com/news/visas-and-passports/hainan-expands-visa-free-access-to-81-countries-introduces-six-travel-facilitation-measures/136889576?utm_source=latest_news&utm_medium=sectionListing",
         "date": "2026-12-20T00:00:00",
@@ -19,6 +61,13 @@
         "date": "2026-12-19T00:00:00",
         "date_text": "December 19, 2026",
         "source": "egypt-independent"
+    },
+    {
+        "title": "Global visa wait times as of Dec. 18",
+        "link": "https://www.bal.com/immigration-news/global-visa-wait-times-as-of-dec-18/",
+        "date": "2026-12-18T19:38:29",
+        "date_text": "December 18, 2026",
+        "source": "bal"
     },
     {
         "title": "China extends reduced visa fees and fingerprint waiver through 2027",
@@ -68,6 +117,13 @@
         "date": "2026-12-18T00:00:00",
         "date_text": "December 18, 2026",
         "source": "fragomen"
+    },
+    {
+        "title": "United States | Sudan TPS designation termination effective Feb. 16",
+        "link": "https://www.bal.com/immigration-news/united-states-sudan-tps-designation-termination-effective-feb-16/",
+        "date": "2026-12-17T19:38:53",
+        "date_text": "December 17, 2026",
+        "source": "bal"
     },
     {
         "title": "China: Hainan Island expands visa-free entry to 20 more countries",
@@ -29108,6 +29164,48 @@
     {
         "title": "US FAA officials push for AI to take some air traffic control duties",
         "link": "https://www.business-standard.com/world-news/us-faa-officials-push-for-ai-to-take-some-air-traffic-control-duties-126122000200_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "More customers seeking agentic AI solutions than last year: Tredence CEO",
+        "link": "https://www.business-standard.com/technology/artificial-intelligence/more-customers-seeking-agentic-ai-solutions-than-last-year-tredence-ceo-126122100842_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "India renews indigenous OS push: Can it compete with Android and Windows?",
+        "link": "https://www.business-standard.com/technology/tech-news/india-renews-indigenous-os-push-competetion-android-windows-126122100725_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "Delhi Assembly repeals 153-year-old British-era canal and drainage law",
+        "link": "https://www.business-standard.com/india-news/delhi-assembly-repeals-153-year-old-british-era-canal-and-drainage-law-126122100606_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "Hyundai Motor India down 4th straight day; ICICI Sec retains 'Buy' rating",
+        "link": "https://www.business-standard.com/markets/news/hyundai-motor-india-down-4th-straight-day-icici-sec-retains-buy-rating-126122100406_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "Atovio X review: Can a wearable air purifier help tackle pollution woes?",
+        "link": "https://www.business-standard.com/technology/tech-reviews/atovio-x-review-can-a-wearable-air-purifier-help-tackle-pollution-woes-126122100391_1.html",
+        "date": null,
+        "date_text": "—",
+        "source": "business-standard"
+    },
+    {
+        "title": "IDBI-Fairfax deal, RCB sale and more: India's biggest deals of 2026",
+        "link": "https://www.business-standard.com/industry/news/idbi-fairfax-deal-rcb-sale-and-more-india-s-biggest-deals-of-2026-126122100395_1.html",
         "date": null,
         "date_text": "—",
         "source": "business-standard"
