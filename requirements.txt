@@ -1,8 +1,7 @@
-streamlit
+streamlit==1.69.0
 requests
 beautifulsoup4
 pandas
 lxml
 cloudscraper
 deep-translator
-streamlit-antd-components

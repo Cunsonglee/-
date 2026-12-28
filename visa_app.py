@@ -3,7 +3,6 @@ import requests
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 import pandas as pd
-import streamlit_antd_components as sac
 import re
 from urllib.parse import urlparse
 import main
@@ -342,7 +341,7 @@ with col2:
 filter_days = st.sidebar.number_input("O seleccionar últimos días", min_value=0, max_value=45, value=0)
 
 st.sidebar.markdown("---")
-if st.sidebar.button("🚀 Iniciar extracción en la nube", use_container_width=True):
+if st.sidebar.button("🚀 Iniciar extracción en la nube", width="stretch"):
     status_code = trigger_github_action()
     if status_code == 204:
         st.sidebar.success("✅ ¡Orden enviada! Monitoreando estado...")
@@ -388,12 +387,20 @@ if st.session_state.all_data:
     # 顶部：三段式分类按钮 (Total / Tenemos / Pendiente)
     # ==========================================
     st.write("**Filtro de País:**")
-    category = sac.segmented(
-        items=[
-            sac.SegmentedItem(label='Total', icon='globe'),
-            sac.SegmentedItem(label='Pais tenemos', icon='check-circle'),
-            sac.SegmentedItem(label='Pais pendiente', icon='question-circle'),
-        ], align='center', use_container_width=True
+    # 使用 Streamlit 原生组件，不再依赖第三方组件 (streamlit-antd-components) 的前端文件
+    CATEGORY_ICONS = {
+        'Total': ':material/public:',
+        'Pais tenemos': ':material/check_circle:',
+        'Pais pendiente': ':material/help:',
+    }
+    category = st.segmented_control(
+        "Filtro de País",
+        options=list(CATEGORY_ICONS),
+        format_func=lambda c: f"{CATEGORY_ICONS[c]} {c}",
+        default='Total',
+        required=True,
+        label_visibility="collapsed",
+        width="stretch",
     )
     
     st.write("") # 空出一行美化排版
@@ -429,7 +436,12 @@ if st.session_state.all_data:
                 found.add(std_name)
         return list(found)
 
-    df['matched_countries'] = df['title'].apply(extract_countries)
+    # 同一批标题只识别一次并缓存，避免每次点击都重新计算几千条
+    @st.cache_data(show_spinner=False, max_entries=5)
+    def extract_countries_batch(titles):
+        return [extract_countries(t) for t in titles]
+
+    df['matched_countries'] = extract_countries_batch(df['title'].tolist())
     # 如果识别出的国家列表长度 > 0，说明它是 Pais tenemos
     df['has_country'] = df['matched_countries'].apply(lambda x: len(x) > 0)
     
@@ -570,8 +582,17 @@ if st.session_state.all_data:
         html += '</tbody></table></div>'
         return html
 
-    # 在页面上显示 HTML 表格
-    st.markdown(render_results_html(filtered_df, target_lang, st.session_state.translation_cache), unsafe_allow_html=True)
+    # 在页面上显示 HTML 表格（分页：一次渲染几千行会产生约 2MB 的 HTML，拖慢服务器和浏览器）
+    PAGE_SIZE = 100
+    total_pages = max(1, -(-len(filtered_df) // PAGE_SIZE))
+    page = 1
+    if total_pages > 1:
+        page = st.number_input(f"Página (1-{total_pages})", min_value=1, max_value=total_pages, value=1)
+    page_start = (page - 1) * PAGE_SIZE
+    page_df = filtered_df.iloc[page_start:page_start + PAGE_SIZE]
+    if total_pages > 1:
+        st.caption(f"Mostrando {page_start + 1}-{page_start + len(page_df)} de {len(filtered_df)} artículos")
+    st.markdown(render_results_html(page_df, target_lang, st.session_state.translation_cache), unsafe_allow_html=True)
 
     # ==========================================
     # 下载 HTML 区域（支持全选 / 打勾多选）
@@ -601,7 +622,7 @@ if st.session_state.all_data:
                 "Fecha": "Fecha"
             },
             hide_index=True,
-            use_container_width=True
+            width="stretch"
         )
         
         selected_indices = edited_df[edited_df["Descargar"]].index
@@ -645,10 +666,11 @@ if st.session_state.all_data:
 
     # 下载按钮
     if not download_df.empty:
-        html_data = generate_html(download_df, target_lang, st.session_state.translation_cache)
+        # 只在点击下载时才生成文件，不在每次刷新时生成
+        translation_cache = st.session_state.translation_cache
         st.download_button(
             label=f"📥 Descargar {len(download_df)} resultados",
-            data=html_data,
+            data=lambda: generate_html(download_df, target_lang, translation_cache),
             file_name=f"visa_news_{category.lower().replace(' ', '_')}.html",
             mime="text/html",
             type="primary"
