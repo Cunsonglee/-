@@ -25,7 +25,8 @@ websites = [
     "https://www.fragomen.com/insights/index.html?nt=news",
     "https://travelobiz.com/category/visas-passports/",
     "https://travel.economictimes.indiatimes.com/news/visas-and-passports",
-    "https://www.business-standard.com/search?q=visa",
+    # business-standard.com 已停用：该网站拒绝 GitHub 服务器访问（403，包括官方 RSS），
+    # 之前的搜索页只抓到无关新闻。历史文章由 clean_business_standard 清理。
     "https://www.egyptindependent.com/category/life_style/travel/"
 ]
 
@@ -472,30 +473,32 @@ def parse_travelobiz(html, base_url):
 
 def parse_visamundi(html, base_url):
     soup = BeautifulSoup(html, 'html.parser')
-    arts = soup.select('article')
     out = []
-    for a in arts:
-        t_a = a.select_one('h2.entry-title a[href]')
-        if not t_a: continue
-        title = t_a.get_text().strip()
-        link = absolute_url(t_a.get('href'), base_url)
+    # 2026 年改版后不再使用 <article>；找文章标题链接，再向上找同一条目里的 <time>
+    for a in soup.select('h2 a[href*="/blog/"], h3 a[href*="/blog/"]'):
+        title = a.get_text().strip()
+        link = absolute_url(a.get('href'), base_url)
+        if not title:
+            continue
         date = None
         date_text = ''
-        pick = a.select_one('time[datetime]')
-        if pick:
-            date_text = pick.get_text().strip()
-            iso = pick.get('datetime')
-            if iso:
-                try:
-                    date = normalize_date(datetime.fromisoformat(iso.replace('Z', '+00:00')))
-                except: pass
-        if not date:
-            raw_text = a.get_text()
-            date = parse_es_date(raw_text)
-            if date: date_text = str(date)
-        if title and link:
-            out.append({'title': title, 'link': link, 'date': date, 'date_text': date_text, 'source': 'visamundi'})
-    return out
+        container = a.parent
+        for _ in range(4):
+            if container is None:
+                break
+            times = container.select('time[datetime]')
+            if times:
+                if len(times) == 1:  # 多于一个说明已经超出当前条目
+                    date_text = times[0].get_text().strip()
+                    try:
+                        date = normalize_date(datetime.fromisoformat(times[0]['datetime'].replace('Z', '+00:00')))
+                    except ValueError:
+                        date = parse_month_day_year(date_text)
+                break
+            container = container.parent
+        out.append({'title': title, 'link': link, 'date': date, 'date_text': date_text, 'source': 'visamundi'})
+    seen = set()
+    return [it for it in out if not (it['link'] in seen or seen.add(it['link']))]
 
 
 def parse_et_travel(html, base_url):
@@ -597,33 +600,36 @@ def parse_et_travel(html, base_url):
     seen = set()
     return [it for it in out if not (it['link'] in seen or seen.add(it['link']))]
 
-def parse_business_standard(html, base_url):
-    soup = BeautifulSoup(html, 'html.parser')
+def business_standard_date(link):
+    """Business Standard 的文章网址末尾自带发布日期：...-1YYMMDDNNNNN_1.html"""
+    m = re.search(r'-1(\d{2})(\d{2})(\d{2})\d{5}_1\.html', link or '')
+    if not m:
+        return None
+    return safe_datetime(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3)))
+
+def is_relevant_business_standard(title, link):
+    """只保留签证/移民类文章（移民专栏，或标题明确提到签证）。
+    旧版抓的是搜索页，混进了两千多条股市、政治等无关新闻。"""
+    if '/immigration/' in (link or ''):
+        return True
+    title = title or ''
+    if re.search(r'mastercard|credit card', title, re.IGNORECASE):  # Visa 信用卡，不是签证
+        return False
+    return bool(re.search(r'\b(visas?|h-?1b|green cards?|passports?|work permits?)\b', title, re.IGNORECASE))
+
+def clean_business_standard(posts):
+    """清理历史数据：删除无关文章，并给缺日期的文章从网址补上日期。"""
     out = []
-    for a in soup.select('a.smallcard-title'):
-        title = a.get_text().strip()
-        if not title:
-            continue
-        href = a.get('href')
-        if not href:
-            continue
-        link = absolute_url(href, base_url)
-        # 日期的 span 跟标题所在的 image_card 是兄弟节点，都包在外层的 cardlist 容器里，
-        # 所以要找的是 "cardlist" 这个更外层的容器，而不是 "image_card" 本身
-        container = a.find_parent(class_=re.compile(r'cardlist'))
-        date = None
-        date_text = ''
-        if container:
-            date_el = container.find(class_=re.compile(r'updtText'))
-            if date_el:
-                raw = date_el.get_text(separator=' ').strip()
-                m = re.search(r'(\d{1,2}\s+[A-Za-z]{3,}\s+\d{4})', raw)
-                if m:
-                    date_text = m.group(1)
-                    date = parse_day_month_year(date_text)
-        out.append({'title': title, 'link': link, 'date': date, 'date_text': date_text or '—', 'source': 'business-standard'})
-    seen = set()
-    return [it for it in out if not (it['link'] in seen or seen.add(it['link']))]
+    for p in posts:
+        if p.get('source') == 'business-standard':
+            if not is_relevant_business_standard(p.get('title'), p.get('link')):
+                continue
+            if not p.get('date'):
+                d = business_standard_date(p.get('link'))
+                if d:
+                    p = {**p, 'date': d.isoformat(), 'date_text': d.strftime('%d %b %Y')}
+        out.append(p)
+    return out
 
 def parse_egypt_independent(html, base_url):
     soup = BeautifulSoup(html, 'html.parser')
@@ -685,7 +691,6 @@ def parse_items_from_html(html, base_url):
     if 'fragomen.com' in host: return parse_fragomen(html, base_url)
     if 'travelobiz.com' in host: return parse_travelobiz(html, base_url)
     if 'economictimes.indiatimes.com' in host: return parse_et_travel(html, base_url)
-    if 'business-standard.com' in host: return parse_business_standard(html, base_url)
     if 'egyptindependent.com' in host: return parse_egypt_independent(html, base_url)
     if 'travelandtourworld.com' in host: return parse_travelandtourworld(html, base_url)
     return []
@@ -717,6 +722,13 @@ def main():
 
     for url in websites:
         posts = scrape_website(url)
+        # 报告每个来源的结果；0 条时在 GitHub Actions 页面显示黄色警告，避免悄悄漏抓
+        dates = [p['date'] for p in posts if isinstance(p.get('date'), datetime)]
+        if posts:
+            newest = max(normalize_date(d) for d in dates).strftime('%Y-%m-%d') if dates else 'sin fecha'
+            print(f"     {len(posts)} artículos, {len(posts) - len(dates)} sin fecha, más reciente: {newest}")
+        else:
+            print(f"::warning title=Fuente sin resultados::0 artículos de {url} (posible bloqueo o cambio de diseño)")
         for post in posts:
             date = post.get('date')
             date = normalize_date(date) if isinstance(date, datetime) else date
@@ -920,6 +932,10 @@ def main():
             removed_count = before_count - len(existing_posts)
             if removed_count > 0:
                 print(f"🧹 清理了 {removed_count} 条历史遗留的坏链接记录（路径重复）")
+            before_count = len(existing_posts)
+            existing_posts = clean_business_standard(existing_posts)
+            if before_count > len(existing_posts):
+                print(f"🧹 清理了 {before_count - len(existing_posts)} 条与签证无关的 Business Standard 文章")
         except Exception as e:
             print(f"读取旧数据失败 (Ignorando archivo anterior): {e}")
 
@@ -934,6 +950,10 @@ def main():
     # 再把新抓取的数据放进字典 (如果有重复链接，新数据会覆盖旧数据)
     for post in serializable_posts:
         if 'link' in post:
+            old = merged_dict.get(post['link'])
+            # 这次没抓到日期（例如内页临时 404）时，保留以前已有的日期
+            if old and old.get('date') and not post.get('date'):
+                post = {**post, 'date': old['date'], 'date_text': old.get('date_text')}
             merged_dict[post['link']] = post
 
     # 将合并后的字典转回列表
