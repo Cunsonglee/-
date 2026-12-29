@@ -25,7 +25,7 @@ websites = [
     "https://www.fragomen.com/insights/index.html?nt=news",
     "https://travelobiz.com/category/visas-passports/",
     "https://travel.economictimes.indiatimes.com/news/visas-and-passports",
-    "https://www.business-standard.com/search?q=visa",
+    "https://www.business-standard.com/immigration",
     "https://www.egyptindependent.com/category/life_style/travel/"
 ]
 
@@ -597,31 +597,48 @@ def parse_et_travel(html, base_url):
     seen = set()
     return [it for it in out if not (it['link'] in seen or seen.add(it['link']))]
 
+def business_standard_date(link):
+    """Business Standard 的文章网址末尾自带发布日期：...-1YYMMDDNNNNN_1.html"""
+    m = re.search(r'-1(\d{2})(\d{2})(\d{2})\d{5}_1\.html', link or '')
+    if not m:
+        return None
+    return safe_datetime(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3)))
+
+def is_relevant_business_standard(title, link):
+    """只保留签证/移民类文章（移民专栏，或标题明确提到签证）。
+    旧版抓的是搜索页，混进了两千多条股市、政治等无关新闻。"""
+    if '/immigration/' in (link or ''):
+        return True
+    title = title or ''
+    if re.search(r'mastercard|credit card', title, re.IGNORECASE):  # Visa 信用卡，不是签证
+        return False
+    return bool(re.search(r'\b(visas?|h-?1b|green cards?|passports?|work permits?)\b', title, re.IGNORECASE))
+
+def clean_business_standard(posts):
+    """清理历史数据：删除无关文章，并给缺日期的文章从网址补上日期。"""
+    out = []
+    for p in posts:
+        if p.get('source') == 'business-standard':
+            if not is_relevant_business_standard(p.get('title'), p.get('link')):
+                continue
+            if not p.get('date'):
+                d = business_standard_date(p.get('link'))
+                if d:
+                    p = {**p, 'date': d.isoformat(), 'date_text': d.strftime('%d %b %Y')}
+        out.append(p)
+    return out
+
 def parse_business_standard(html, base_url):
     soup = BeautifulSoup(html, 'html.parser')
     out = []
-    for a in soup.select('a.smallcard-title'):
+    # 不依赖 class 名（网站改版会变），直接找标题里的文章链接
+    for a in soup.select('h2 a[href], h3 a[href], h4 a[href]'):
         title = a.get_text().strip()
-        if not title:
+        link = absolute_url(a.get('href'), base_url).split('?')[0]
+        date = business_standard_date(link)
+        if not title or not date or not is_relevant_business_standard(title, link):
             continue
-        href = a.get('href')
-        if not href:
-            continue
-        link = absolute_url(href, base_url)
-        # 日期的 span 跟标题所在的 image_card 是兄弟节点，都包在外层的 cardlist 容器里，
-        # 所以要找的是 "cardlist" 这个更外层的容器，而不是 "image_card" 本身
-        container = a.find_parent(class_=re.compile(r'cardlist'))
-        date = None
-        date_text = ''
-        if container:
-            date_el = container.find(class_=re.compile(r'updtText'))
-            if date_el:
-                raw = date_el.get_text(separator=' ').strip()
-                m = re.search(r'(\d{1,2}\s+[A-Za-z]{3,}\s+\d{4})', raw)
-                if m:
-                    date_text = m.group(1)
-                    date = parse_day_month_year(date_text)
-        out.append({'title': title, 'link': link, 'date': date, 'date_text': date_text or '—', 'source': 'business-standard'})
+        out.append({'title': title, 'link': link, 'date': date, 'date_text': date.strftime('%d %b %Y'), 'source': 'business-standard'})
     seen = set()
     return [it for it in out if not (it['link'] in seen or seen.add(it['link']))]
 
@@ -717,6 +734,13 @@ def main():
 
     for url in websites:
         posts = scrape_website(url)
+        # 报告每个来源的结果；0 条时在 GitHub Actions 页面显示黄色警告，避免悄悄漏抓
+        dates = [p['date'] for p in posts if isinstance(p.get('date'), datetime)]
+        if posts:
+            newest = max(normalize_date(d) for d in dates).strftime('%Y-%m-%d') if dates else 'sin fecha'
+            print(f"     {len(posts)} artículos, {len(posts) - len(dates)} sin fecha, más reciente: {newest}")
+        else:
+            print(f"::warning title=Fuente sin resultados::0 artículos de {url} (posible bloqueo o cambio de diseño)")
         for post in posts:
             date = post.get('date')
             date = normalize_date(date) if isinstance(date, datetime) else date
@@ -920,6 +944,10 @@ def main():
             removed_count = before_count - len(existing_posts)
             if removed_count > 0:
                 print(f"🧹 清理了 {removed_count} 条历史遗留的坏链接记录（路径重复）")
+            before_count = len(existing_posts)
+            existing_posts = clean_business_standard(existing_posts)
+            if before_count > len(existing_posts):
+                print(f"🧹 清理了 {before_count - len(existing_posts)} 条与签证无关的 Business Standard 文章")
         except Exception as e:
             print(f"读取旧数据失败 (Ignorando archivo anterior): {e}")
 
